@@ -1,0 +1,76 @@
+.kp-ambient-drift {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  overflow: hidden;
+}
+
+.kp-snow-flake {
+  position: absolute;
+  top: -48px;
+  display: block;
+  will-change: transform;
+  animation-name: kp-dog-snowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  transition: color 0.45s ease, opacity 0.45s ease;
+}
+
+/* Dark background sections (Hero, Gallery, Footer) -> Light snow colors */
+.kp-ambient-drift.is-on-dark .kp-snow-flake {
+  opacity: 0.16;
+}
+
+.kp-ambient-drift.is-on-dark .kp-snow-flake.tone-a {
+  color: var(--color-warm-white);
+}
+
+.kp-ambient-drift.is-on-dark .kp-snow-flake.tone-b {
+  color: var(--color-cream);
+}
+
+.kp-ambient-drift.is-on-dark .kp-snow-flake.tone-c {
+  color: var(--color-gold);
+}
+
+/* Light background sections (About, Services, Contact) -> Dark/deep snow colors */
+.kp-ambient-drift.is-on-light .kp-snow-flake {
+  opacity: 0.13;
+}
+
+.kp-ambient-drift.is-on-light .kp-snow-flake.tone-a {
+  color: var(--color-charcoal);
+}
+
+.kp-ambient-drift.is-on-light .kp-snow-flake.tone-b {
+  color: var(--color-red);
+}
+
+.kp-ambient-drift.is-on-light .kp-snow-flake.tone-c {
+  color: var(--color-green);
+}
+
+@keyframes kp-dog-snowfall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(var(--kp-sway, 24px), 55vh, 0) rotate(180deg);
+  }
+  100% {
+    transform: translate3d(0, 115vh, 0) rotate(360deg);
+  }
+}
+
+@media (max-width: 640px) {
+  .kp-ambient-drift.is-on-dark .kp-snow-flake {
+    opacity: 0.12;
+  }
+  .kp-ambient-drift.is-on-light .kp-snow-flake {
+    opacity: 0.1;
+  }
+  .kp-snow-flake:nth-child(n + 23) {
+    display: none;
+  }
+}

@@ -1,0 +1,31 @@
+.kp-social-links {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.kp-social-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease;
+}
+
+.kp-social-links.is-light .kp-social-btn {
+  background: var(--color-warm-white);
+  border: 1px solid rgba(33, 27, 26, 0.1);
+  box-shadow: 0 8px 20px -12px rgba(33, 27, 26, 0.22);
+}
+
+.kp-social-links.is-dark .kp-social-btn {
+  background: rgba(255, 253, 248, 0.08);
+  border: 1px solid rgba(255, 253, 248, 0.14);
+}
+
+.kp-social-btn:hover {
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: 0 12px 24px -10px rgba(0, 0, 0, 0.35);
+}
