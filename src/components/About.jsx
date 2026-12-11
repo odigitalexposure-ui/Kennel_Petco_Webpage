@@ -73,8 +73,14 @@ export default function About() {
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.7, delay: 0.1, ease: 'easeOut' }}
         >
-          <div className="kp-eyebrow kp-about-eyebrow">
-            <span>01 — About Kennel Petco</span>
+          <div className="kp-about-top-tags">
+            <div className="kp-eyebrow kp-about-eyebrow">
+              <span>01 — About Kennel Petco</span>
+            </div>
+            <div className="kp-about-exp-pill">
+              <span className="kp-about-exp-num">25 Years</span>
+              <span className="kp-about-exp-label">Experience</span>
+            </div>
           </div>
 
           <h2 id="about-heading" className="kp-about-title">
@@ -88,7 +94,8 @@ export default function About() {
           </blockquote>
 
           <p className="kp-about-copy">
-            Located at <strong>Pailan, D H Road, Kolkata</strong>, <strong>Kennel Petco</strong> brings
+            Backed by <strong>25 years of dedicated experience</strong> and located at{' '}
+            <strong>Pailan, D H Road, Kolkata</strong>, <strong>Kennel Petco</strong> brings
             together healthy dog puppies, cats, routine hygiene, wellness support, and
             structured dog training under one welcoming roof. Whether you are welcoming
             a new puppy into your family or booking regular nail trimming, vaccination
