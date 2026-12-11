@@ -8,6 +8,7 @@ import Contact from '../components/Contact';
 import Footer from '../components/Footer';
 import DogAmbientDrift from '../components/DogAmbientDrift';
 import FloatingContact from '../components/FloatingContact';
+import BackToTop from '../components/BackToTop';
 
 const SECTION_IDS = ['home', 'about', 'services', 'gallery', 'contact'];
 
@@ -74,6 +75,7 @@ export default function Home() {
         <Contact />
       </main>
       <Footer />
+      <BackToTop />
       <FloatingContact />
     </div>
   );
