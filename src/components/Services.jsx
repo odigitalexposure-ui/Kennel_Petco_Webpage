@@ -7,11 +7,13 @@ import {
   Scissors,
   Sparkles,
   Footprints,
+  Home,
   MessageCircle,
   Info,
 } from 'lucide-react';
 import {
   CORE_SERVICES,
+  HOME_VISIT_SERVICE,
   BREED_CATEGORIES,
   buildWhatsAppUrl,
 } from '../data/petData';
@@ -117,6 +119,51 @@ export default function Services() {
             );
           })}
         </div>
+
+        {/* Featured Home Visit Service (Dogs & Cats) */}
+        <motion.article
+          className="kp-home-visit-card"
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.5 }}
+        >
+          <div className="kp-home-visit-left">
+            <div className="kp-home-visit-badges">
+              <span className="kp-service-num">{HOME_VISIT_SERVICE.number}</span>
+              <span className="kp-home-visit-tag">{HOME_VISIT_SERVICE.category}</span>
+            </div>
+
+            <div className="kp-home-visit-title-row">
+              <div className="kp-home-visit-icon">
+                <Home size={24} />
+              </div>
+              <h3 className="kp-home-visit-title">{HOME_VISIT_SERVICE.title}</h3>
+            </div>
+
+            <p className="kp-home-visit-desc">{HOME_VISIT_SERVICE.description}</p>
+          </div>
+
+          <div className="kp-home-visit-right">
+            <ul className="kp-home-visit-list">
+              {HOME_VISIT_SERVICE.highlights.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+
+            <a
+              href={buildWhatsAppUrl({
+                message: `Hello Kennel Petco! I would like to book Home Visit Services for my Dog / Cat.`,
+              })}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="kp-btn kp-btn-green kp-home-visit-btn"
+            >
+              <MessageCircle size={17} />
+              <span>Book Home Visit</span>
+            </a>
+          </div>
+        </motion.article>
 
         {/* Responsible Wellness Note */}
         <div className="kp-wellness-note" role="note">

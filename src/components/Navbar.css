@@ -114,7 +114,8 @@
   color: var(--color-charcoal-soft);
 }
 
-.kp-nav-link.is-active {
+.kp-nav-link.is-active,
+.kp-navbar.is-scrolled .kp-nav-link.is-active {
   color: var(--color-warm-white);
 }
 

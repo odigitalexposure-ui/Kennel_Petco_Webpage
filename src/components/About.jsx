@@ -81,6 +81,9 @@ export default function About() {
               <span className="kp-about-exp-num">25 Years</span>
               <span className="kp-about-exp-label">Experience</span>
             </div>
+            <div className="kp-about-home-pill">
+              <span>Home Visits • Dogs &amp; Cats</span>
+            </div>
           </div>
 
           <h2 id="about-heading" className="kp-about-title">
@@ -97,10 +100,9 @@ export default function About() {
             Backed by <strong>25 years of dedicated experience</strong> and located at{' '}
             <strong>Pailan, D H Road, Kolkata</strong>, <strong>Kennel Petco</strong> brings
             together healthy dog puppies, cats, routine hygiene, wellness support, and
-            structured dog training under one welcoming roof. Whether you are welcoming
-            a new puppy into your family or booking regular nail trimming, vaccination
-            support, or daily walking, our focus remains simple: calm handling, honest
-            communication, and genuine affection for animals.
+            structured dog training under one welcoming roof. We also provide{' '}
+            <strong>home visit services for both dogs and cats</strong> so your companions
+            can receive calm, attentive care right at your doorstep.
           </p>
 
           <div className="kp-about-values">

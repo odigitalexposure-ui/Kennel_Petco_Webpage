@@ -12,14 +12,14 @@ const imageModules = import.meta.glob(
 
 // Also check for any images placed in src/assets/videos/ (e.g. vid49.jpeg)
 const videoFolderImageModules = import.meta.glob(
-  '../assets/videos/*.{jpeg,jpg,png,webp}',
-  { eager: true, import: 'default' }
+  "../assets/videos/*.{jpeg,jpg,png,webp}",
+  { eager: true, import: "default" },
 );
 
 // Dynamically import all videos from src/assets/videos/
-const videoModules = import.meta.glob('../assets/videos/*.{mp4,webm,mov}', {
+const videoModules = import.meta.glob("../assets/videos/*.{mp4,webm,mov}", {
   eager: true,
-  import: 'default',
+  import: "default",
 });
 
 function extractMediaNumber(path) {
@@ -30,10 +30,12 @@ function extractMediaNumber(path) {
 const sortedImageEntries = [
   ...Object.entries(imageModules),
   ...Object.entries(videoFolderImageModules),
-].sort(([pathA], [pathB]) => extractMediaNumber(pathA) - extractMediaNumber(pathB));
+].sort(
+  ([pathA], [pathB]) => extractMediaNumber(pathA) - extractMediaNumber(pathB),
+);
 
 const sortedVideoEntries = Object.entries(videoModules).sort(
-  ([pathA], [pathB]) => extractMediaNumber(pathA) - extractMediaNumber(pathB)
+  ([pathA], [pathB]) => extractMediaNumber(pathA) - extractMediaNumber(pathB),
 );
 
 const GALLERY_CATEGORIES = [
@@ -43,44 +45,48 @@ const GALLERY_CATEGORIES = [
   "Kennel Life",
 ];
 
-export const DYNAMIC_GALLERY_IMAGES = sortedImageEntries.map(([path, src], index) => {
-  const num = extractMediaNumber(path);
-  const category = GALLERY_CATEGORIES[index % GALLERY_CATEGORIES.length];
-  const fileName = path.split('/').pop() || `pet-${num}.jpeg`;
+export const DYNAMIC_GALLERY_IMAGES = sortedImageEntries.map(
+  ([path, src], index) => {
+    const num = extractMediaNumber(path);
+    const category = GALLERY_CATEGORIES[index % GALLERY_CATEGORIES.length];
+    const fileName = path.split("/").pop() || `pet-${num}.jpeg`;
 
-  return {
-    id: `kennel-img-${num}-${index}`,
-    mediaType: 'image',
-    num,
-    src,
-    fileName,
-    category,
-    alt: `Kennel Petco ${category.toLowerCase()} photograph ${num}`,
-    caption:
-      category === 'Puppies'
-        ? 'Healthy, socialized puppy raised with attentive daily care'
-        : category === 'Breeds'
-          ? 'Purebred companion showcase at Kennel Petco'
-          : category === 'Care & Grooming'
-            ? 'Gentle hygiene, coat care, and wellness routine'
-            : 'Warm, clean kennel environment at Pailan, D H Road, Kolkata',
-  };
-});
+    return {
+      id: `kennel-img-${num}-${index}`,
+      mediaType: "image",
+      num,
+      src,
+      fileName,
+      category,
+      alt: `Kennel Petco ${category.toLowerCase()} photograph ${num}`,
+      caption:
+        category === "Puppies"
+          ? "Healthy, socialized puppy raised with attentive daily care"
+          : category === "Breeds"
+            ? "Purebred companion showcase at Kennel Petco"
+            : category === "Care & Grooming"
+              ? "Gentle hygiene, coat care, and wellness routine"
+              : "Warm, clean kennel environment at Pailan, D H Road, Kolkata",
+    };
+  },
+);
 
-export const DYNAMIC_GALLERY_VIDEOS = sortedVideoEntries.map(([path, src], index) => {
-  const num = extractMediaNumber(path);
-  const fileName = path.split('/').pop() || `vid-${num}.mp4`;
+export const DYNAMIC_GALLERY_VIDEOS = sortedVideoEntries.map(
+  ([path, src], index) => {
+    const num = extractMediaNumber(path);
+    const fileName = path.split("/").pop() || `vid-${num}.mp4`;
 
-  return {
-    id: `kennel-vid-${num}-${index}`,
-    mediaType: 'video',
-    num,
-    src,
-    fileName,
-    category: 'Videos',
-    alt: `Kennel Petco video showcase ${num}`,
-  };
-});
+    return {
+      id: `kennel-vid-${num}-${index}`,
+      mediaType: "video",
+      num,
+      src,
+      fileName,
+      category: "Videos",
+      alt: `Kennel Petco video showcase ${num}`,
+    };
+  },
+);
 
 function getImageByNum(num) {
   return (
@@ -236,6 +242,20 @@ export const CORE_SERVICES = [
     ],
   },
 ];
+
+export const HOME_VISIT_SERVICE = {
+  id: "home-visit",
+  number: "07",
+  title: "Home Visit Services for Both Dogs & Cats",
+  category: "Doorstep Pet Care",
+  description:
+    "Prefer care in the comfort of your home? Kennel Petco also provides dedicated home visit services for both dogs and cats — delivering gentle hygiene, routine checkups, and attentive care right at your doorstep.",
+  highlights: [
+    "Available for Both Dogs & Cats",
+    "Stress-Free Doorstep Care",
+    "Flexible Home Appointments",
+  ],
+};
 
 function getBreedImage(index) {
   if (DYNAMIC_GALLERY_IMAGES.length === 0) return bannerImg;

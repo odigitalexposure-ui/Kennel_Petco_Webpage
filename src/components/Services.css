@@ -192,6 +192,122 @@
   border-color: var(--color-green);
 }
 
+/* Featured Home Visit Card */
+.kp-home-visit-card {
+  margin-top: 1.5rem;
+  padding: clamp(1.4rem, 3vw, 2.25rem);
+  border-radius: 1.5rem;
+  background: linear-gradient(135deg, var(--color-charcoal) 0%, #332725 100%);
+  color: var(--color-warm-white);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  align-items: center;
+  box-shadow: var(--shadow-card);
+  border: 1px solid rgba(244, 185, 66, 0.25);
+}
+
+@media (min-width: 860px) {
+  .kp-home-visit-card {
+    grid-template-columns: 1.35fr 0.85fr;
+    gap: 2.5rem;
+  }
+}
+
+.kp-home-visit-badges {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.kp-home-visit-badges .kp-service-num {
+  color: var(--color-gold);
+}
+
+.kp-home-visit-tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 0.3rem 0.8rem;
+  border-radius: var(--radius-pill);
+  background: rgba(244, 185, 66, 0.16);
+  color: var(--color-gold);
+  border: 1px solid rgba(244, 185, 66, 0.35);
+}
+
+.kp-home-visit-title-row {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-bottom: 0.75rem;
+}
+
+.kp-home-visit-icon {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--color-red);
+  color: var(--color-warm-white);
+  display: grid;
+  place-items: center;
+}
+
+.kp-home-visit-title {
+  font-family: var(--font-fraunces);
+  font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+  font-weight: 700;
+  margin: 0;
+  color: var(--color-warm-white);
+}
+
+.kp-home-visit-desc {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: rgba(255, 253, 248, 0.86);
+}
+
+.kp-home-visit-right {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.kp-home-visit-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.kp-home-visit-list li {
+  position: relative;
+  padding-left: 1.2rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--color-cream);
+}
+
+.kp-home-visit-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.52em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--color-gold);
+}
+
+.kp-home-visit-btn {
+  width: 100%;
+}
+
 .kp-wellness-note {
   margin-top: 1.75rem;
   display: flex;
